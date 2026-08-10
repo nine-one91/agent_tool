@@ -1183,7 +1183,7 @@ spec/
 │   ├── tool-result.md
 │   └── policy.md
 │
-├── schemas/
+├── schema files (`spec/schemas/`)
 │   ├── tool.schema.json
 │   ├── context.schema.json
 │   ├── tool-call.schema.json
