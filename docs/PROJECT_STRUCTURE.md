@@ -86,7 +86,7 @@ DOM, accessibility tree, widget tree, screenshot을 탐색해 UI를 클릭하는
 
 ## 3. Repository Layout
 
-아래 트리는 목표 구조다. MVP에서 아직 구현하지 않는 항목도 디렉터리 경계와 최소 manifest는 먼저 만들 수 있다.
+아래 트리는 목표 구조이며 현재 존재하는 파일 목록이 아니다. 현재 구현 상태는 Git tree와 각 플랫폼 README/compatibility metadata로 확인한다. MVP에서 아직 구현하지 않는 항목도 디렉터리 경계와 최소 manifest는 먼저 만들 수 있다.
 
 ```text
 agent-tool/
@@ -999,4 +999,3 @@ All public behavior ← conformance cases → all implementations
 ```
 
 Android, iOS, Web은 서로 독립적으로 규격을 구현하고, Flutter만 공식 native wrapper로 Android/iOS SDK를 사용한다. 모든 provider-specific 코드는 adapter/provider 경계 안에 격리한다. MVP에서는 Web을 빈 단계적 scaffold로 유지할 수 있지만, 미구현 상태를 명시하고 잘못된 성공 동작이나 가짜 API를 제공하지 않는다.
-
