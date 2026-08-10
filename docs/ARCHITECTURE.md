@@ -151,7 +151,7 @@ Session End
 Session은 최소 다음 상태를 관리할 수 있어야 한다.
 
 ```text
-sessionId
+id
 
 userInput
 
@@ -206,21 +206,31 @@ ToolRegistry
 └── cancel_dispatch
 ```
 
-각 Tool은 다음 Metadata를 가진다.
+Tool Registry가 Model Adapter에 제공하는 직렬화된 Tool Definition은 다음과 같이 구분한다.
 
 ```text
+Required Definition
+
 name
 
 description
 
 inputSchema
 
+Optional Definition
+
 outputSchema
 
 policy
 
+metadata
+
+Runtime Registration
+
 executor
 ```
+
+`name`, `description`, `inputSchema`는 필수 Definition 필드다. `outputSchema`, `policy`, `metadata`는 선택 Definition 필드다. `executor`는 Tool Definition에 직렬화하지 않고, Runtime이 Tool을 등록할 때 연결하는 실행 정보다.
 
 Tool Registry는 Model Adapter가 사용할 Tool Definition을 생성할 수 있어야 한다.
 
@@ -1062,30 +1072,30 @@ Event Bus
 Application Observer
 ```
 
-이벤트 후보:
+직렬화되는 AgentEvent value 후보:
 
 ```text
-sessionStarted
+session_started
 
-modelStarted
+model_started
 
-modelCompleted
+model_completed
 
-toolSelected
+tool_selected
 
-toolValidationFailed
+tool_validation_failed
 
-toolExecutionStarted
+tool_execution_started
 
-toolExecutionCompleted
+tool_execution_completed
 
-confirmationRequested
+confirmation_requested
 
-confirmationCompleted
+confirmation_completed
 
-sessionCompleted
+session_completed
 
-sessionFailed
+session_failed
 ```
 
 Application은 이를 UI, Logging, Analytics 등에 사용할 수 있다.
@@ -1183,7 +1193,7 @@ spec/
 │   ├── tool-result.md
 │   └── policy.md
 │
-├── schema files (`spec/schemas/`)
+├── schemas/
 │   ├── tool.schema.json
 │   ├── context.schema.json
 │   ├── tool-call.schema.json
@@ -1231,7 +1241,9 @@ agent-tool/
 │
 ├── conformance/
 │
-└── scripts/
+├── scripts/
+│
+└── tooling/
 ```
 
 ---

@@ -193,10 +193,16 @@ Expected: 핵심 원칙과 목표 `spec/schemas`, `sdk/*` 구조만 존재한다
 Run:
 
 ```bash
-rg -n '^├── schemas/|^├── android/|^├── ios/|^├── flutter/|^├── web/' docs/*.md
+awk '
+  /^```text$/ { in_text = 1; root = 0; next }
+  in_text && /^```$/ { in_text = 0; root = 0; next }
+  in_text && /^agent-tool\/$/ { root = 1; next }
+  root && /^├── (schemas|android|ios|flutter|web)\// { print FILENAME ":" FNR ":" $0; found = 1 }
+  END { exit (found ? 1 : 0) }
+' docs/*.md
 ```
 
-Expected: 오래된 루트 구조 결과가 없다.
+Expected: 목표 `agent-tool/` 트리에서 오래된 루트 구조 결과가 없고 exit 0이다. `spec/schemas/` 같은 중첩 경로는 검사 대상이 아니다.
 
 Run:
 
@@ -233,10 +239,17 @@ git commit -m "docs: align repository terminology"
 Run:
 
 ```bash
-rg -n 'waitingForTool|waitingForConfirmation|name: "createDispatch"|^├── schemas/' AGENTS.md docs/*.md
+rg -n 'waitingForTool|waitingForConfirmation|name: "createDispatch"' AGENTS.md docs/*.md
+awk '
+  /^```text$/ { in_text = 1; root = 0; next }
+  in_text && /^```$/ { in_text = 0; root = 0; next }
+  in_text && /^agent-tool\/$/ { root = 1; next }
+  root && /^├── schemas\// { print FILENAME ":" FNR ":" $0; found = 1 }
+  END { exit (found ? 1 : 0) }
+' docs/*.md
 ```
 
-Expected: 결과가 없다.
+Expected: 금지된 camelCase 표현과 목표 `agent-tool/` 트리의 루트 `schemas/` 결과가 없고, 중첩된 `spec/schemas/`는 허용된다.
 
 - [ ] **Step 2: 승인된 계약 표현이 존재하는지 확인한다**
 
