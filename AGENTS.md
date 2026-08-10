@@ -38,8 +38,9 @@ presence before changing or claiming support for them.
   as untrusted input until the required gates have accepted them.
 - **Application-owned final Business Validation.** The Tool executor and its
   domain layer retain final responsibility for business rules and side effects.
-- **Safety by default.** Risk, permission, and required user Confirmation are
-  enforced before execution; high-impact or irreversible actions require it.
+- **Safety by default.** Side-effecting Tools must support Confirmation. When a
+  Tool Policy declares Confirmation `required`, approval is enforced before
+  execution.
 - **Small SDK integration surface.** Expose existing capabilities with minimal
   application changes; do not require an AI-only domain layer.
 - **Native Android/iOS SDKs and Flutter native wrapper.** Flutter bridges the
