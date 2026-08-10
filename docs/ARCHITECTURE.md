@@ -151,7 +151,7 @@ Session End
 Session은 최소 다음 상태를 관리할 수 있어야 한다.
 
 ```text
-sessionId
+id
 
 userInput
 
@@ -175,9 +175,9 @@ idle
 
 running
 
-waitingForTool
+waiting_for_tool
 
-waitingForConfirmation
+waiting_for_confirmation
 
 completed
 
@@ -206,21 +206,31 @@ ToolRegistry
 └── cancel_dispatch
 ```
 
-각 Tool은 다음 Metadata를 가진다.
+Tool Registry가 Model Adapter에 제공하는 직렬화된 Tool Definition은 다음과 같이 구분한다.
 
 ```text
+Required Definition
+
 name
 
 description
 
 inputSchema
 
+Optional Definition
+
 outputSchema
 
 policy
 
+metadata
+
+Runtime Registration
+
 executor
 ```
+
+`name`, `description`, `inputSchema`는 필수 Definition 필드다. `outputSchema`, `policy`, `metadata`는 선택 Definition 필드다. `executor`는 Tool Definition에 직렬화하지 않고, Runtime이 Tool을 등록할 때 연결하는 실행 정보다.
 
 Tool Registry는 Model Adapter가 사용할 Tool Definition을 생성할 수 있어야 한다.
 
@@ -643,7 +653,7 @@ Web의 Tool Executor는 일반 JavaScript/TypeScript Function이다.
 
 ```typescript
 agent.registerTool({
-  name: "createDispatch",
+  name: "create_dispatch",
 
   execute: async (input) => {
     return dispatchService.create(input);
@@ -674,12 +684,14 @@ Confirmation Check
     ↓
 Tool Execution
     ↓
-Output Validation
+Output Validation (if outputSchema exists)
     ↓
 ToolResult
     ↓
 Model
 ```
+
+Output Validation은 `outputSchema`가 정의된 Tool의 성공 결과에만 적용된다. 검증 실패 결과는 성공 ToolResult로 Model에 전달하지 않고 AgentTool 오류로 정규화한다.
 
 ---
 
@@ -835,7 +847,7 @@ Confirmation Result
 
 ```json
 {
-  "confirmationId": "confirm_001",
+  "id": "confirm_001",
   "toolCallId": "call_001",
   "title": "배차를 등록할까요?",
   "summary": {
@@ -1060,30 +1072,30 @@ Event Bus
 Application Observer
 ```
 
-이벤트 후보:
+직렬화되는 AgentEvent value 후보:
 
 ```text
-sessionStarted
+session_started
 
-modelStarted
+model_started
 
-modelCompleted
+model_completed
 
-toolSelected
+tool_selected
 
-toolValidationFailed
+tool_validation_failed
 
-toolExecutionStarted
+tool_execution_started
 
-toolExecutionCompleted
+tool_execution_completed
 
-confirmationRequested
+confirmation_requested
 
-confirmationCompleted
+confirmation_completed
 
-sessionCompleted
+session_completed
 
-sessionFailed
+session_failed
 ```
 
 Application은 이를 UI, Logging, Analytics 등에 사용할 수 있다.
@@ -1196,7 +1208,7 @@ spec/
 
 # 36. Monorepo Architecture
 
-Repository:
+Repository의 목표 구조:
 
 ```text
 agent-tool/
@@ -1229,7 +1241,9 @@ agent-tool/
 │
 ├── conformance/
 │
-└── scripts/
+├── scripts/
+│
+└── tooling/
 ```
 
 ---
@@ -1550,8 +1564,6 @@ Sources/AgentTool/
 Tool Definition의 최종 JSON Schema
 
 Context Scope 구조
-
-Output Schema Validation 여부
 
 Tool Annotation 표준
 

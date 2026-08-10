@@ -449,16 +449,29 @@ AgentTool은 이러한 Multi-step Tool Calling을 지원해야 한다.
 
 Tool은 Application이 Agent에게 제공하는 실행 가능한 Capability다.
 
-Tool은 최소 다음 정보를 가진다.
+Tool Definition의 필수 필드는 다음과 같다.
 
 ```text
 name
 description
 inputSchema
+```
+
+선택 필드는 다음과 같다.
+
+```text
 outputSchema
 policy
+metadata
+```
+
+Runtime registration은 다음 정보를 가진다.
+
+```text
 executor
 ```
+
+`executor`는 JSON Tool Definition에 포함되지 않으며, Application이 Runtime에 Tool을 등록할 때 연결한다.
 
 개념적 예:
 
@@ -1348,7 +1361,7 @@ AgentTool Tool
 
 # 36. Repository Strategy
 
-프로젝트는 Monorepo로 관리한다.
+프로젝트는 Monorepo로 관리한다. 다음은 목표 구조이며, 현재 존재하는 파일 목록이 아니다.
 
 ```text
 agent-tool/
@@ -1373,15 +1386,17 @@ agent-tool/
 │   ├── flutter/
 │   └── web/
 │
+├── conformance/
+│
 ├── examples/
 │   ├── android/
 │   ├── ios/
 │   ├── flutter/
 │   └── web/
 │
-├── conformance/
+├── scripts/
 │
-└── scripts/
+└── tooling/
 ```
 
 ---

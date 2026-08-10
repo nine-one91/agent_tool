@@ -61,38 +61,29 @@ AgentTool은 Android, iOS, Flutter, Web에서 일관된 Tool Semantic을 제공�
 
 모든 SDK, 공통 규격, fixture, 예제와 테스트를 하나의 저장소에서 관리한다.
 
-권장 초기 구조:
+권장 초기 구조는 `PROJECT_STRUCTURE.md`의 목표 모노레포 경계를 따른다. 아래 트리는 목표 구조이며, 현재 존재하는 파일 목록이 아니다.
 
 ```text
-agenttool/
+agent-tool/
 ├── docs/
-│   ├── SPECIFICATION.md
-│   └── TECH_STACK.md
-├── schemas/
-│   ├── tool.schema.json
-│   ├── tool-call.schema.json
-│   ├── tool-result.schema.json
-│   └── agent-error.schema.json
-├── fixtures/
-│   └── conformance/
-├── android/
-│   ├── sdk/
-│   └── sample/
-├── ios/
-│   ├── Sources/
-│   ├── Tests/
-│   └── Examples/
-├── flutter/
-│   ├── packages/
-│   └── example/
-├── web/
-│   ├── packages/
+├── spec/
+│   ├── docs/
+│   ├── schemas/
 │   └── examples/
-└── .github/
-    └── workflows/
+├── sdk/
+│   ├── android/
+│   ├── ios/
+│   ├── flutter/
+│   └── web/
+├── conformance/
+│   ├── cases/
+│   └── fixtures/
+├── examples/
+├── scripts/
+└── tooling/
 ```
 
-실제 폴더 이름은 각 빌드 도구의 관례에 맞춰 조정할 수 있다. 중요한 규칙은 공통 계약과 fixture를 플랫폼 구현에서 분리하고, 각 SDK가 같은 입력으로 검증될 수 있게 유지하는 것이다.
+각 플랫폼 내부 폴더 이름은 해당 빌드 도구의 관례에 맞춰 조정할 수 있다. 중요한 규칙은 공통 계약과 fixture를 플랫폼 구현에서 분리하고, 각 SDK가 같은 입력으로 검증될 수 있게 유지하는 것이다.
 
 ### 선택 이유
 
@@ -490,4 +481,3 @@ PoC의 완료 조건은 데모 성공만이 아니라 지원 범위, 실패 조�
 AgentTool은 Monorepo에서 Markdown Specification과 JSON Schema를 공통 계약으로 관리한다. Android는 Kotlin/Gradle, iOS는 Swift/Swift Package Manager로 네이티브 SDK를 제공한다. Flutter는 이 네이티브 SDK를 Dart와 Platform Bridge로 감싸며 Pigeon은 PoC 결과에 따라 결정한다. Web은 TypeScript/pnpm 기반 장기 지원 플랫폼으로 유지한다.
 
 모델 연동은 adapter 경계 뒤에 격리한다. iOS는 Apple Foundation Models adapter를 기본 방향으로 삼고, Android는 Gemini Nano 및 공식 Android GenAI/agent API 후보를 실제 기기 PoC에서 검증한 뒤 정확한 구현을 결정한다. 모든 플랫폼은 공통 conformance fixture와 GitHub Actions CI로 Semantic 일관성을 검증하며, MCP 호환성을 고려하되 AgentTool의 Policy, Confirmation, Context 요구사항을 독립적으로 유지한다.
-
