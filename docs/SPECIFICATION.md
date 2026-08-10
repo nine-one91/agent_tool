@@ -292,7 +292,7 @@ Tool은 선택적으로 `outputSchema`를 정의할 수 있다.
 
 초기 구현에서는 Output Schema를 Optional로 한다.
 
-Output Schema Validation을 강제할지는 향후 결정한다.
+`outputSchema`가 없는 Tool은 Output Schema Validation을 생략한다. `outputSchema`가 있는 Tool은 성공한 ToolResult의 `content`를 Model에 반환하기 전에 Output Schema Validation을 수행한다. 검증에 실패하면 성공 결과로 전달하지 않고 AgentTool 오류로 정규화한다.
 
 ---
 
@@ -920,6 +920,8 @@ User Decision
 
 ConfirmationResult는 사용자 결정 결과다.
 
+`ConfirmationResult.confirmationId`는 해당 `ConfirmationRequest.id`를 참조한다.
+
 예:
 
 ```json
@@ -978,6 +980,8 @@ toolResults
 idle
 
 running
+
+waiting_for_tool
 
 waiting_for_confirmation
 
@@ -1898,4 +1902,3 @@ Final Response
 ```
 
 AgentTool Specification은 Foundation Model이 Application의 실제 기능을 안전하고 일관된 방식으로 호출할 수 있도록 하는 Platform-Independent Contract다.
-

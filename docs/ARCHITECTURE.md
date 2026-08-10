@@ -175,9 +175,9 @@ idle
 
 running
 
-waitingForTool
+waiting_for_tool
 
-waitingForConfirmation
+waiting_for_confirmation
 
 completed
 
@@ -643,7 +643,7 @@ Web의 Tool Executor는 일반 JavaScript/TypeScript Function이다.
 
 ```typescript
 agent.registerTool({
-  name: "createDispatch",
+  name: "create_dispatch",
 
   execute: async (input) => {
     return dispatchService.create(input);
@@ -674,12 +674,14 @@ Confirmation Check
     ↓
 Tool Execution
     ↓
-Output Validation
+Output Validation (if outputSchema exists)
     ↓
 ToolResult
     ↓
 Model
 ```
+
+Output Validation은 `outputSchema`가 정의된 Tool의 성공 결과에만 적용된다. 검증 실패 결과는 성공 ToolResult로 Model에 전달하지 않고 AgentTool 오류로 정규화한다.
 
 ---
 
@@ -835,7 +837,7 @@ Confirmation Result
 
 ```json
 {
-  "confirmationId": "confirm_001",
+  "id": "confirm_001",
   "toolCallId": "call_001",
   "title": "배차를 등록할까요?",
   "summary": {
@@ -1550,8 +1552,6 @@ Sources/AgentTool/
 Tool Definition의 최종 JSON Schema
 
 Context Scope 구조
-
-Output Schema Validation 여부
 
 Tool Annotation 표준
 
