@@ -1198,7 +1198,7 @@ spec/
 
 # 36. Monorepo Architecture
 
-Repository:
+Repository의 목표 구조:
 
 ```text
 agent-tool/
