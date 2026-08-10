@@ -14,10 +14,6 @@ PROJECT_STRUCTURE > ad-hoc repository layout
 PRD > inferred product scope
 ```
 
-AgentTool executes application capabilities through explicitly registered
-Tools. UI Automation (DOM, accessibility tree, widget tree, or screenshot
-driven interaction) is outside the SDK core execution model.
-
 ## Before Starting
 
 Use this checklist before changing the repository:
@@ -25,6 +21,9 @@ Use this checklist before changing the repository:
 - [ ] Read `AGENTS.md` for immutable product, safety, and compatibility rules.
 - [ ] Read the relevant `docs/` responsibility document, such as the PRD,
   architecture, repository structure, or contribution guide.
+- [ ] For an execution-scope change, check the PRD and architecture for the
+  UI Automation boundary; record any proposed exception as an architecture
+  decision instead of inferring it from an implementation.
 - [ ] Read the related `spec/` documents, schemas, and examples when they
   exist and affect the change.
 - [ ] Inspect the target SDK or platform bridge when it exists.
